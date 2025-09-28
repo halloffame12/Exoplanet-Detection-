@@ -1,0 +1,71 @@
+# Exoplanet Detection Application Configuration
+
+# NASA Data Sources
+nasa:
+  base_url: "https://exoplanetarchive.ipac.caltech.edu/TAP/sync"
+  tables:
+    kepler: "cumulative"
+    k2: "k2pandc"
+    tess: "toi"
+  timeout: 60
+  max_attempts: 3
+
+# Light Curve Analysis
+lightcurve:
+  cache_dir: "./cache"
+  max_attempts: 3
+  timeout: 60
+  periodogram_params:
+    min_period: 0.5
+    max_period: 100
+    oversample_factor: 2
+
+# Model Configuration
+model:
+  default_params:
+    n_estimators: 100
+    learning_rate: 0.1
+    max_depth: 6
+    subsample: 1.0
+    random_state: 42
+    eval_metric: "mlogloss"
+    base_score: 0.5
+  
+  hyperparameter_tuning:
+    n_estimators: [50, 100, 200]
+    learning_rate: [0.01, 0.1, 0.2]
+    max_depth: [3, 5, 7]
+    subsample: [0.8, 1.0]
+    cv_folds: 5
+    max_samples: 10000
+
+# Preprocessing
+preprocessing:
+  knn_neighbors: 5
+  standard_scaling: true
+  max_features: 20
+  test_size: 0.2
+  random_state: 42
+
+# Plot Settings
+plots:
+  style: "viridis"
+  figure_size:
+    width: 1000
+    height: 800
+  color_scheme: "viridis"
+
+# Application Settings
+app:
+  random_state: 42
+  max_upload_size: 250  # MB
+  logging_level: "INFO"
+  supported_languages: ["EN", "ES", "ZH"]
+  default_language: "EN"
+
+# Data Storage
+storage:
+  training_data_file: "training_data.csv"
+  model_file: "exoplanet_model.pkl"
+  logs_dir: "logs"
+  cache_dir: "cache"
